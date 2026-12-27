@@ -41,13 +41,19 @@ small{display:block;text-align:center;color:#555;margin-top:8px}
 #grid button.toque{animation:toque .35s ease-out}
 @keyframes toque{35%{transform:scale(.85)}70%{transform:scale(1.08)}}
 </style></head><body><main>
-<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.75rem">versão 6</div></header>
+<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.7</div></header>
+<div id="inicio">
 <section><input id="nome" maxlength="20" placeholder="O teu nome" aria-label="O teu nome"></section>
-<section><h2>★ Previsão do resultado</h2><div class="row">SLB <input id="slb" class="num" inputmode="numeric" maxlength="2" aria-label="Golos SLB"> vs SCP <input id="scp" class="num" inputmode="numeric" maxlength="2" aria-label="Golos SCP"></div></section>
 <section><div class="row" id="cores"></div><div class="row" id="simbs" style="margin-top:8px"></div></section>
+<section class="row"><button class="o" id="ok" aria-label="Confirmar">✅</button></section>
+</div>
+<div id="jogo" hidden>
+<section class="row"><b id="quem"></b><button class="o" id="voltar" aria-label="Mudar nome, cor e símbolo" style="font-size:1rem">⚙️</button></section>
+<section><h2>★ Previsão do resultado</h2><div class="row">SLB <input id="slb" class="num" inputmode="numeric" maxlength="2" aria-label="Golos SLB"> vs SCP <input id="scp" class="num" inputmode="numeric" maxlength="2" aria-label="Golos SCP"></div></section>
 <section><div class="st"><div><b id="nc">0</b>casas</div><div><b id="nl">0</b>linhas</div><div><b id="np">0</b>pontos</div></div><small>1 ponto por casa · +5 por linha · +20 por cartão cheio</small><div id="msg"></div></section>
 <section><div id="grid"></div></section>
 <section class="row"><button class="o" id="novo" style="font-size:1rem">Novo cartão</button></section>
+</div>
 </main>
 <div id="fx" aria-hidden="true"></div>
 <script>
@@ -83,5 +89,8 @@ try{localStorage.setItem("patingo5",JSON.stringify({S,pref}))}catch(e){}}
 for(const k of["nome","slb","scp"]){$(k).value=S[k];$(k).oninput=e=>{S[k]=e.target.value;desenhar()}}
 let armado;
 $("novo").onclick=e=>{if(!armado){armado=1;e.target.textContent="Toca outra vez para sortear";setTimeout(()=>{armado=0;e.target.textContent="Novo cartão"},4000);return}armado=0;e.target.textContent="Novo cartão";S=novo(S.nome);antes=null;$("fx").replaceChildren();$("slb").value=$("scp").value="";desenhar()};
-desenhar();
+function ecra(j){$("inicio").hidden=j;$("jogo").hidden=!j;$("quem").textContent=S.nome+" "+pref.simb;scrollTo(0,0)}
+$("ok").onclick=()=>{if(!S.nome.trim()){$("nome").focus();return}pref.ok=1;desenhar();ecra(true)};
+$("voltar").onclick=()=>ecra(false);
+desenhar();ecra(!!(pref.ok&&S.nome.trim()));
 </script></body></html>
