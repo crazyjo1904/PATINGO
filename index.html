@@ -20,43 +20,43 @@ input,.b{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--ln);b
 .num{width:58px;text-align:center}
 #msg{text-align:center;font-weight:700;min-height:1.3em;margin:8px}
 li{margin:4px 0}small{display:block;text-align:center}
+body{background:repeating-linear-gradient(0deg,#1f7a3a 0 60px,#23873f 60px 120px) fixed}
+main{background:var(--bg);border:4px solid #fff;border-radius:16px;margin:10px auto;max-width:560px}
+header{background:linear-gradient(105deg,#c8102e 50%,#00734a 50%);color:#fff;border-radius:10px;text-align:center;padding:10px}
+header h1{color:#fff;text-shadow:0 2px 4px #0008}
+#grid button[aria-pressed=true]{background:var(--hit);border-color:var(--hit);color:#fff;text-shadow:0 1px 3px #000}
+#grid button{position:relative;isolation:isolate}
+#grid button[aria-pressed=true][data-s]::after{content:attr(data-s);position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;opacity:.45;z-index:-1}
 </style></head><body><main>
-<h1>patINGO</h1>
+<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b></header>
 <div class="row"><input id="nome" maxlength="20" placeholder="O teu nome" aria-label="O teu nome"></div>
+<div class="row"><label>Marca: <select id="simb" class="b"><option value="">Só cor</option><option value="🦅">🦅 Águia (Benfica)</option><option value="🦁">🦁 Leão (Sporting)</option><option value="🦆">🦆 Pato</option></select></label><label>Cor: <input type="color" id="cor" value="#c8102e"></label></div>
 <div id="msg"></div>
 <div id="grid"></div>
 <h2>★ Bónus: prevê o resultado</h2>
 <div class="row">SLB <input id="slb" class="num" inputmode="numeric" maxlength="2" aria-label="Golos SLB"> vs SCP <input id="scp" class="num" inputmode="numeric" maxlength="2" aria-label="Golos SCP"></div>
-<h2 hidden>Jogadores</h2><ul id="lista"></ul>
-<small id="estado">A ligar…</small>
 <div class="row"><button class="b" id="novo">Novo cartão</button></div>
 </main>
 <script>
-const O="Sporting não marca|Benfica não marca|Amarelo por protestos|Rui Costa a fumar|Penálti para o Benfica|Penálti para o Sporting|Lesão / sub forçada no Benfica|Árbitro dá pontapé de baliza quando era canto|Não dá lei da vantagem|PUTA DE SACO|Defesa “impossível” do Trubin|Amarelo ao Palhinha|Amarelo ao Marco Silva|Lesão / sub forçada no Sporting|Enterro do Inácio|Jogo parado por pirotecnia|Pisadela à la tuga|Fora de jogo ou em jogo por menos de 9 cm|Comentador engana-se no nome do jogador|Golo do Palhinha|Golo do Catamo|Lance polémico|Cartão vermelho|Enterro do Lenglet|Mais de 3 min a analisar um lance no VAR|Surpresa no 11 do Benfica|Surpresa no 11 do Sporting|Jogada parada antes de terminar|Jogador com amarelo não leva segundo após entrada para amarelo|Pato SCP|Pato SLB|Golo dos 85’ para a frente|Golo antes dos 15’|Golo do Prestianni|Golo do Zalazar|“Porrada”|Bola bate no árbitro|Falhanço escandaloso|Bola ao ferro".split("|");
+const O="Sporting não marca|Benfica não marca|Amarelo por protestos|Rui Costa a fumar|Penálti para o Benfica|Penálti para o Sporting|Lesão / sub forçada no Benfica|Árbitro dá pontapé de baliza quando era canto|Não dá lei da vantagem|PUTA DE SACO|Defesa “impossível” do Trubin|Amarelo ao Palhinha|Amarelo ao Marco Silva|Lesão / sub forçada no Sporting|Enterro do Inácio|Jogo parado por pirotecnia|Pisadela à la tuga|Fora de jogo ou em jogo por menos de 9 cm|Comentador engana-se no nome do jogador|Golo do Palhinha|Golo do Catamo|Lance polémico|Cartão vermelho|Enterro do Lenglet|Mais de 3 min a analisar um lance no VAR|Surpresa no 11 do Benfica|Surpresa no 11 do Sporting|Jogada parada antes de terminar|Jogador com amarelo não leva segundo após entrada para amarelo|Pato SCP|Pato SLB|Golo dos 85’ para a frente|Golo antes dos 15’|Golo do Prestianni|Golo do Zalazar|“Porrada”|Bola bate no árbitro|Falhanço escandaloso|Bola ao ferro|Alguém dá um pontapé numa garrafa|Jogador sai aziado|Confusão nas bancadas (adeptos e/ou polícia, sem pirotecnia)|Jogador ou adepto apanhado a insultar na transmissão".split("|");
 const X=[["Golo do Zalazar","Golo do Catamo"],["Golo do Prestianni","Golo do Palhinha"],["Penálti para o Benfica","Penálti para o Sporting"],["Lesão / sub forçada no Benfica","Lesão / sub forçada no Sporting"]];
 const $=i=>document.getElementById(i);
 function sortear(){for(;;){const a=[...O];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}const c=a.slice(0,25);if(!X.some(([p,q])=>c.includes(p)&&c.includes(q)))return c}}
 const novoEstado=(nome="")=>({nome,casas:sortear(),marcas:Array(25).fill(0),slb:"",scp:""});
-let S,pid,db,busy,sujo,timer;
-try{const g=JSON.parse(localStorage.getItem("patingo"));S=g.S;pid=g.pid}catch(e){}
+let S,pid,pref={simb:"",cor:"#c8102e"};
+try{const g=JSON.parse(localStorage.getItem("patingo2"));S=g.S;pid=g.pid;pref=g.pref||pref}catch(e){}
 if(!S){S=novoEstado();pid="p"+Math.random().toString(36).slice(2,12)}
 const L=[];for(let i=0;i<5;i++){L.push([0,1,2,3,4].map(j=>i*5+j),[0,1,2,3,4].map(j=>j*5+i))}L.push([0,6,12,18,24],[4,8,12,16,20]);
 const linhas=m=>L.filter(l=>l.every(i=>m[i])).length;
 const resumo=m=>{const n=m.filter(Boolean).length;return n==25?"BINGO!":n+"/25 · linhas: "+linhas(m)};
 const bts=S.casas.map((_,i)=>{const b=document.createElement("button");b.onclick=()=>{S.marcas[i]=S.marcas[i]?0:1;mudou()};$("grid").append(b);return b});
-function desenhar(){bts.forEach((b,i)=>{b.textContent=S.casas[i];b.setAttribute("aria-pressed",!!S.marcas[i])});$("msg").textContent=S.marcas.every(Boolean)?"🎉 BINGO!":linhas(S.marcas)?"LINHA! ("+linhas(S.marcas)+")":""}
-function guardar(){try{localStorage.setItem("patingo",JSON.stringify({S,pid}))}catch(e){}}
-async function enviar(){if(!db||!S.nome.trim())return;if(busy){sujo=1;return}busy=1;
-try{await db.doc("jogadores/"+pid).set({nome:S.nome,marcas:S.marcas,slb:S.slb,scp:S.scp});$("estado").textContent="Guardado online"}catch(e){$("estado").textContent="Não foi possível guardar online. Podes jogar na mesma neste telemóvel."}
-busy=0;if(sujo){sujo=0;enviar()}}
-function mudou(){guardar();desenhar();clearTimeout(timer);timer=setTimeout(enviar,400)}
+function desenhar(){bts.forEach((b,i)=>{b.textContent=S.casas[i];b.setAttribute("aria-pressed",!!S.marcas[i]);pref.simb?b.dataset.s=pref.simb:delete b.dataset.s});$("msg").textContent=S.marcas.every(Boolean)?"🎉 BINGO!":linhas(S.marcas)?"LINHA! ("+linhas(S.marcas)+")":""}
+function guardar(){try{localStorage.setItem("patingo2",JSON.stringify({S,pid,pref}))}catch(e){}}
+function mudou(){guardar();desenhar()}
 for(const k of["nome","slb","scp"]){$(k).value=S[k];$(k).oninput=e=>{S[k]=e.target.value;mudou()}}
 let armado;
 $("novo").onclick=e=>{if(!armado){armado=1;e.target.textContent="Toca outra vez para apagar e sortear";setTimeout(()=>{armado=0;e.target.textContent="Novo cartão"},4000);return}armado=0;e.target.textContent="Novo cartão";S=novoEstado(S.nome);$("slb").value=$("scp").value="";mudou()};
-guardar();desenhar();
-(async()=>{const off=()=>$("estado").textContent="Sem ligação partilhada: o teu cartão fica só neste telemóvel.";
-try{db=window.claude&&await claude.use("db")}catch(e){}
-if(!db)return off();
-$("estado").textContent="Escreve o teu nome para apareceres aos outros.";enviar();
-db.collection("jogadores").onSnapshot(s=>{$("lista").replaceChildren(...s.docs.map(d=>{const p=d.data(),li=document.createElement("li");li.textContent=`${p.nome}: ${resumo(Array.isArray(p.marcas)?p.marcas:[])} · previsão ${p.slb||"?"}-${p.scp||"?"}`;return li}))},off)})();
+function estilo(){document.documentElement.style.setProperty("--hit",pref.cor)}
+for(const k of["simb","cor"]){$(k).value=pref[k];$(k).oninput=e=>{pref[k]=e.target.value;estilo();guardar();desenhar()}}
+estilo();guardar();desenhar();
 </script></body></html>
