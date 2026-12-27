@@ -63,8 +63,11 @@ section.cartao{background:linear-gradient(160deg,#14284b,#0a1428);border:3px sol
 #pt{left:0;transition:left .5s;z-index:2}#pt::after{content:""}
 #meta{left:104%}
 #chk i{position:absolute;top:-16px;font-style:normal;font-size:1.1rem;transform:translateX(-15%)}
+#pt{transform:translateX(-50%) scaleX(-1)!important}
+#chk i{filter:grayscale(1);opacity:.45;transform:translateX(-20%)}
+#chk i.on{filter:drop-shadow(0 0 6px #f5c542);opacity:1;transform:translateX(-20%) scale(1.35)}
 </style></head><body><main>
-<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.10</div></header>
+<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.11</div></header>
 <div id="inicio">
 <section><input id="nome" maxlength="20" placeholder="O teu nome" aria-label="O teu nome"></section>
 <section><div class="row" id="cores"></div><div class="row" id="simbs" style="margin-top:8px"></div></section>
@@ -95,7 +98,7 @@ escolhas("cores","cor",[["#c8102e","🔴"],["#00734a","🟢"]]);
 escolhas("simbs","simb",[["🦅","🦅"],["🦁","🦁"]]);
 function fx(cls,txt,css,ms){const e=document.createElement("div");e.className=cls;e.textContent=txt;Object.assign(e.style,css);$("fx").append(e);setTimeout(()=>e.remove(),ms)}
 function saco(){fx("grito","SACOOO!",{},2700);for(let i=0;i<6;i++)fx("festa","🦆",{left:4+i*16+"%",animationDelay:i*.08+"s,0s"},2700)}
-function bingo(){fx("grito","BINGO!",{},2700);const cor=["#c8102e","#00734a","#ffd54a","#fff","#2563eb"];
+function bingo(){fx("grito","PATINGO!",{},2700);const cor=["#c8102e","#00734a","#ffd54a","#fff","#2563eb"];
 for(let i=0;i<220;i++){const pato=i<90,css={left:Math.random()*96+"%",animationDuration:2+Math.random()*2.5+"s",animationDelay:Math.random()*3+"s"};
 Object.assign(css,pato?{fontSize:24+Math.random()*32+"px"}:{width:"9px",height:"14px",background:cor[i%5]});fx("cai",pato?"🦆":"",css,8000)}}
 let antes;
@@ -108,9 +111,8 @@ const feitas=L.map((x,i)=>x.every(j=>S.marcas[j])?i:-1).filter(i=>i>=0);
 bts.forEach((b,i)=>b.classList.toggle("linha",feitas.some(k=>L[k].includes(i))));
 if(antes){if(n==25&&antes.n<25)bingo();else if(feitas.some(k=>!antes.feitas.includes(k)))saco()}antes={n,feitas};
 const p=n*4+"%";$("cheio").style.width=p;$("pt").style.left=p;
-S.chk=(S.chk||[]).slice(0,l);while(S.chk.length<l)S.chk.push(n);
-$("chk").replaceChildren(...S.chk.map(v=>{const i=document.createElement("i");i.textContent="🚩";i.style.left=v*4+"%";return i}));
-$("msg").textContent=n==25?"🎉 BINGO!":l?"🔥 LINHA!":"";
+$("chk").replaceChildren(...[1,2,3,4].map(k=>{const i=document.createElement("i");i.textContent="🚩";i.style.left=k*20+"%";if(l>=k)i.className="on";return i}));
+$("msg").textContent=n==25?"🎉 PATINGO!":l?"🔥 LINHA!":"";
 try{localStorage.setItem("patingo5",JSON.stringify({S,pref}))}catch(e){}}
 for(const k of["nome","slb","scp"]){$(k).value=S[k];$(k).oninput=e=>{S[k]=e.target.value;desenhar()}}
 let armado;
