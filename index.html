@@ -47,7 +47,7 @@ small{display:block;text-align:center;color:#555;margin-top:8px}
 @keyframes passa{to{left:110%}}
 @keyframes gingar{from{translate:0 0;rotate:-8deg}to{translate:0 -6px;rotate:8deg}}
 </style></head><body><main>
-<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.8</div></header>
+<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.9</div></header>
 <div id="inicio">
 <section><input id="nome" maxlength="20" placeholder="O teu nome" aria-label="O teu nome"></section>
 <section><div class="row" id="cores"></div><div class="row" id="simbs" style="margin-top:8px"></div></section>
@@ -99,8 +99,23 @@ function ecra(j){$("inicio").hidden=j;$("jogo").hidden=!j;$("quem").textContent=
 $("ok").onclick=()=>{if(!S.nome.trim()){$("nome").focus();return}pref.ok=1;desenhar();ecra(true)};
 function pato(){const e=document.createElement("div");e.className="passa";e.innerHTML="<span>🦆</span>";$("fx").append(e);setTimeout(()=>e.remove(),7200)}
 setTimeout(pato,3000);setInterval(()=>{if(!document.hidden)pato()},25000);
-$("partilhar").onclick=async e=>{const b=e.currentTarget,t=`🦆 patINGO · ${S.nome} ${pref.simb}\nPrevisão: SLB ${S.slb||"?"} - ${S.scp||"?"} SCP\n${$("nc").textContent} casas · ${$("nl").textContent} linhas · ${$("np").textContent} pontos`;
-try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);b.textContent="✅ Copiado"}}catch(x){}};
+function imagem(){const c=document.createElement("canvas");c.width=1080;c.height=1500;const g=c.getContext("2d"),F="'Barlow Semi Condensed',system-ui";
+const caixa=(x,y,w,h,cor)=>{g.fillStyle=cor;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,22):g.rect(x,y,w,h);g.fill()};
+const texto=(t,x,y,px,cor="#fff")=>{g.fillStyle=cor;g.font=`900 ${px}px ${F}`;g.fillText(t,x,y,1020)};
+g.textAlign="center";g.textBaseline="middle";
+g.fillStyle="#166534";g.fillRect(0,0,1080,1500);caixa(30,30,540,150,"#c8102e");caixa(510,30,540,150,"#00734a");
+texto("🦆 patINGO 🦆",540,105,90);
+texto(S.nome+" "+pref.simb,540,235,58);
+caixa(30,290,1020,110,"#0b0d10");texto(`SLB  ${S.slb||"?"} : ${S.scp||"?"}  SCP`,540,347,66,"#ffb300");
+texto(`${$("nc").textContent} casas · ${$("nl").textContent} linhas · ${$("np").textContent} pontos`,540,455,48);
+S.casas.forEach((t,i)=>{const x=40+i%5*202,y=510+Math.floor(i/5)*192,m=S.marcas[i];caixa(x,y,192,182,m?pref.cor:"#fff");
+g.font=`700 32px ${F}`;const L=[""];for(const p of t.split(" ")){const n=(L[L.length-1]+" "+p).trim();if(g.measureText(n).width<=176||!L[L.length-1])L[L.length-1]=n;else L.push(p)}
+g.fillStyle=m?"#fff":"#14161c";L.forEach((l,j)=>g.fillText(l,x+96,y+91+(j-(L.length-1)/2)*35,180));
+if(m){g.fillStyle="#fff";g.beginPath();g.arc(x+166,y+24,30,0,7);g.fill();g.font="38px system-ui";g.fillStyle="#000";g.fillText(pref.simb,x+166,y+27)}});
+return c.toDataURL("image/png")}
+$("partilhar").onclick=async()=>{const url=imagem(),bytes=Uint8Array.from(atob(url.split(",")[1]),x=>x.charCodeAt(0)),f=new File([bytes],"patINGO.png",{type:"image/png"});
+try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==="AbortError")return}
+const l=document.createElement("a");l.href=url;l.download="patINGO.png";l.click()};
 $("voltar").onclick=()=>ecra(false);
 desenhar();ecra(!!(pref.ok&&S.nome.trim()));
 </script></body></html>
