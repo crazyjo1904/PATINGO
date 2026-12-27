@@ -86,11 +86,11 @@ section.cartao{background:linear-gradient(160deg,#14284b,#0a1428);border:3px sol
 .faisca{position:absolute;width:7px;height:7px;border-radius:50%;animation:faisca 1.3s ease-out both}
 @keyframes faisca{0%{opacity:0}5%{opacity:1}to{transform:translate(var(--x),calc(var(--y) + 40px)) scale(.3);opacity:0}}
 </style></head><body><main>
-<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.16</div></header>
+<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.17</div></header>
 <div id="inicio">
 <section><input id="nome" maxlength="20" placeholder="O teu nome" aria-label="O teu nome"></section>
 <section><div class="row" id="cores"></div><div class="row" id="simbs" style="margin-top:8px"></div></section>
-<section class="row"><button class="o" id="ok" aria-label="Confirmar">✅</button></section>
+<section class="row"><button class="o" id="cont" style="font-size:1rem" hidden>▶️ Continuar jogo anterior</button><button class="o" id="ok" aria-label="Confirmar">✅</button></section>
 </div>
 <div id="jogo" hidden>
 <section class="row"><b id="quem"></b><button class="o" id="voltar" aria-label="Mudar nome, cor e símbolo" style="font-size:1rem">⚙️</button></section>
@@ -145,26 +145,12 @@ let armado;
 $("novo").onclick=e=>{if(!armado){armado=1;e.target.textContent="Toca outra vez para sortear";setTimeout(()=>{armado=0;e.target.textContent="Novo cartão"},4000);return}armado=0;e.target.textContent="Novo cartão";S=novo(S.nome);antes=null;$("fx").replaceChildren();$("slb").value=$("scp").value="";desenhar();entrar()};
 function entrar(){bts.forEach((b,i)=>{b.style.animationDelay=i*45+"ms";b.classList.add("entra")});setTimeout(()=>bts.forEach(b=>{b.classList.remove("entra");b.style.animationDelay=""}),1700)}
 function ecra(j){if(j)entrar();$("inicio").hidden=j;$("jogo").hidden=!j;$("quem").textContent=S.nome+" "+pref.simb;scrollTo(0,0)}
-$("ok").onclick=()=>{if(!S.nome.trim()){$("nome").focus();return}pref.ok=1;desenhar();ecra(true)};
-function pato(){const e=document.createElement("div");e.className="passa";e.innerHTML="<span>🦆</span>";$("fx").append(e);setTimeout(()=>e.remove(),7200)}
-setTimeout(pato,3000);setInterval(()=>{if(!document.hidden)pato()},25000);
-function imagem(){const c=document.createElement("canvas");c.width=1080;c.height=1500;const g=c.getContext("2d"),F="'Barlow Semi Condensed',system-ui";
-const caixa=(x,y,w,h,cor)=>{g.fillStyle=cor;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,22):g.rect(x,y,w,h);g.fill()};
-const texto=(t,x,y,px,cor="#fff")=>{g.fillStyle=cor;g.font=`900 ${px}px ${F}`;g.fillText(t,x,y,1020)};
-g.textAlign="center";g.textBaseline="middle";
-g.fillStyle="#166534";g.fillRect(0,0,1080,1500);caixa(30,30,540,150,"#c8102e");caixa(510,30,540,150,"#00734a");
-texto("🦆 patINGO 🦆",540,105,90);
-texto(S.nome+" "+pref.simb,540,235,58);
-caixa(30,290,1020,110,"#0b0d10");texto(`SLB  ${S.slb||"?"} : ${S.scp||"?"}  SCP`,540,347,66,"#ffb300");
-texto(`${$("nc").textContent} casas · ${$("nl").textContent} linhas · ${$("np").textContent} pontos`,540,455,48);
-S.casas.forEach((t,i)=>{const x=40+i%5*202,y=510+Math.floor(i/5)*192,m=S.marcas[i];caixa(x,y,192,182,m?pref.cor:"#fff3cf");
-g.font=`700 32px ${F}`;const L=[""];for(const p of t.split(" ")){const n=(L[L.length-1]+" "+p).trim();if(g.measureText(n).width<=176||!L[L.length-1])L[L.length-1]=n;else L.push(p)}
-g.fillStyle=m?"#fff":"#14161c";L.forEach((l,j)=>g.fillText(l,x+96,y+91+(j-(L.length-1)/2)*35,180));
-if(m){g.fillStyle="#fff";g.beginPath();g.arc(x+166,y+24,30,0,7);g.fill();g.font="38px system-ui";g.fillStyle="#000";g.fillText(pref.simb,x+166,y+27)}});
-return c.toDataURL("image/png")}
-$("partilhar").onclick=async()=>{const url=imagem(),bytes=Uint8Array.from(atob(url.split(",")[1]),x=>x.charCodeAt(0)),f=new File([bytes],"patINGO.png",{type:"image/png"});
-try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==="AbortError")return}
-const l=document.createElement("a");l.href=url;l.download="patINGO.png";l.click()};
+let retomar=!!(pref.ok&&S.nome.trim()),certeza;
+function abrir(){if(!S.nome.trim()){$("nome").focus();return}retomar=false;pref.ok=1;$("cont").hidden=true;$("ok").textContent="✅";desenhar();ecra(true)}
+$("cont").onclick=abrir;
+$("ok").onclick=e=>{if(!S.nome.trim()){$("nome").focus();return}
+if(retomar){if(S.marcas.some(Boolean)&&!certeza){certeza=1;e.currentTarget.textContent="⚠️ Apagar o jogo anterior? Toca outra vez";return}
+S=novo(S.nome);antes=null;$("fx").replaceChildren();$("slb").value=$("scp").value=""}certeza=0;abrir()};
 $("voltar").onclick=()=>ecra(false);
-desenhar();ecra(!!(pref.ok&&S.nome.trim()));
+desenhar();$("cont").hidden=!retomar;ecra(false);
 </script></body></html>
