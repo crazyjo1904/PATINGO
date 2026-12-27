@@ -2,24 +2,25 @@
 <html lang="pt-PT"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>patINGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--c:#c8102e;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;color:#14161c;background:repeating-linear-gradient(0deg,#14532d 0 70px,#166534 70px 140px) fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{margin:0;font-family:'Barlow Semi Condensed',system-ui,sans-serif;color:#14161c;background:repeating-linear-gradient(0deg,#14532d 0 70px,#166534 70px 140px) fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:520px;margin:auto;padding:10px}
 header{background:linear-gradient(105deg,#c8102e 50%,#00734a 50%);color:#fff;text-align:center;border-radius:22px;padding:14px;box-shadow:0 8px 24px #0005}
 h1{margin:0;font-size:2.6rem;letter-spacing:-1px}
 section{background:#fffffff2;border-radius:20px;padding:12px;margin-top:10px;box-shadow:0 8px 24px #0004}
 h2{margin:0 0 8px;font-size:1rem;text-align:center}
 .row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
-input{font:600 1rem system-ui;padding:10px;border:2px solid #e3e5ec;border-radius:12px;background:#fff;color:inherit;text-align:center}
+input{font:600 1rem 'Barlow Semi Condensed',system-ui;padding:10px;border:2px solid #e3e5ec;border-radius:12px;background:#fff;color:inherit;text-align:center}
 #nome{width:100%}.num{width:60px}
-.o{font:700 .95rem system-ui;padding:8px 14px;border:2px solid #e3e5ec;border-radius:99px;background:#fff;color:inherit}
+.o{font:700 .95rem 'Barlow Semi Condensed',system-ui;padding:8px 14px;border:2px solid #e3e5ec;border-radius:99px;background:#fff;color:inherit}
 .o[aria-pressed=true]{border-color:#14161c;box-shadow:0 0 0 2px #14161c}
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .st div{background:#f1f2f6;border-radius:14px;padding:8px;font-size:.75rem}.st b{display:block;font-size:1.6rem;color:var(--c)}
 #grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-#grid button{position:relative;aspect-ratio:1/1.2;padding:3px;border:0;border-radius:12px;background:linear-gradient(#fff,#eef0f5);box-shadow:0 2px 5px #0003;color:#14161c;font:700 clamp(8.5px,2.5vw,12px)/1.15 system-ui;overflow-wrap:anywhere;hyphens:auto}
+#grid button{position:relative;aspect-ratio:1/1.2;padding:3px;border:0;border-radius:12px;background:linear-gradient(#fff,#eef0f5);box-shadow:0 2px 5px #0003;color:#14161c;font:700 clamp(11px,3.1vw,15px)/1.1 'Barlow Semi Condensed',system-ui;overflow-wrap:anywhere;hyphens:auto}
 #grid button[aria-pressed=true]{background:var(--c);color:#fff}
 #grid button[aria-pressed=true]::after{content:attr(data-s);position:absolute;top:-7px;right:-5px;width:30px;height:30px;display:grid;place-items:center;font-size:19px;background:#fff;border:2px solid var(--c);border-radius:50%;box-shadow:0 3px 6px #0006;transform:rotate(12deg)}
 #msg{text-align:center;font-weight:800;margin-top:8px}
@@ -29,13 +30,16 @@ small{display:block;text-align:center;color:#555;margin-top:8px}
 #grid button.linha{animation:brilha 1s ease-in-out infinite alternate}
 @keyframes brilha{from{box-shadow:0 0 3px #ffd54a,0 0 0 2px #ffd54a}to{box-shadow:0 0 18px 6px #ffd54a}}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
-.grito{position:absolute;top:35%;width:100%;text-align:center;font:900 4rem system-ui;color:#ffd54a;-webkit-text-stroke:2px #14161c;animation:grito 2.6s both}
+.grito{position:absolute;top:35%;width:100%;text-align:center;font:900 4rem 'Barlow Semi Condensed',system-ui;color:#ffd54a;-webkit-text-stroke:2px #14161c;animation:grito 2.6s both}
 @keyframes grito{0%{transform:scale(0)}20%{transform:scale(1.2) rotate(-6deg)}30%,85%{transform:scale(1) rotate(-6deg);opacity:1}100%{opacity:0}}
 .festa{position:absolute;bottom:12%;font-size:3rem;animation:salta .5s ease-in-out 5 alternate,some 2.6s both}
 @keyframes salta{to{transform:translateY(-90px) rotate(20deg)}}
 @keyframes some{85%{opacity:1}100%{opacity:0}}
 .cai{position:absolute;top:-60px;animation:cai linear both}
 @keyframes cai{to{transform:translateY(calc(100vh + 120px)) rotate(720deg)}}
+#grid button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#grid button.toque{animation:toque .35s ease-out}
+@keyframes toque{35%{transform:scale(.85)}70%{transform:scale(1.08)}}
 </style></head><body><main>
 <header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b></header>
 <section><input id="nome" maxlength="20" placeholder="O teu nome" aria-label="O teu nome"></section>
@@ -47,16 +51,16 @@ small{display:block;text-align:center;color:#555;margin-top:8px}
 </main>
 <div id="fx" aria-hidden="true"></div>
 <script>
-const O="Sporting não marca|Benfica não marca|Amarelo por protestos|Rui Costa a fumar|Penálti para o Benfica|Penálti para o Sporting|Lesão / sub forçada no Benfica|Árbitro dá pontapé de baliza quando era canto|Não dá lei da vantagem|PUTA DE SACO|Defesa “impossível” do Trubin|Amarelo ao Palhinha|Amarelo ao Marco Silva|Lesão / sub forçada no Sporting|Enterro do Inácio|Jogo parado por pirotecnia|Pisadela à la tuga|Fora de jogo ou em jogo por menos de 9 cm|Comentador engana-se no nome do jogador|Golo do Palhinha|Golo do Catamo|Lance polémico|Cartão vermelho|Enterro do Lenglet|Mais de 3 min a analisar um lance no VAR|Surpresa no 11 do Benfica|Surpresa no 11 do Sporting|Jogada parada antes de terminar|Jogador com amarelo não leva segundo após entrada para amarelo|Pato SCP|Pato SLB|Golo dos 85’ para a frente|Golo antes dos 15’|Golo do Prestianni|Golo do Zalazar|“Porrada”|Bola bate no árbitro|Falhanço escandaloso|Bola ao ferro|Alguém dá um pontapé numa garrafa|Jogador sai aziado|Confusão nas bancadas (adeptos e/ou polícia, sem pirotecnia)|Jogador ou adepto apanhado a insultar na transmissão|Jogador que está a ser elogiado faz merda a seguir|Jogador que está a ser criticado “brilha” a seguir|Golo anulado|Dar uma merda ao Saviola|Coelho dá a entender que está a ser roubado|Saviola grita “éhhhhh éhhhhhh”".split("|");
-const X=[["Golo do Zalazar","Golo do Catamo"],["Golo do Prestianni","Golo do Palhinha"],["Penálti para o Benfica","Penálti para o Sporting"],["Lesão / sub forçada no Benfica","Lesão / sub forçada no Sporting"]];
+const O="Sporting não marca|Benfica não marca|Amarelo por protestos|Rui Costa a fumar|Penálti SLB|Penálti SCP|Lesão no SLB|Era canto, dá baliza|Sem lei da vantagem|PUTA DE SACO|Defesaça do Trubin|Amarelo ao Palhinha|Amarelo ao Marco Silva|Lesão no SCP|Enterro do Inácio|Jogo parado por pirotecnia|Pisadela à la tuga|Fora de jogo por < 9 cm|Comentador troca nomes|Golo do Palhinha|Golo do Catamo|Lance polémico|Cartão vermelho|Enterro do Lenglet|VAR demora +3 min|Surpresa no 11 SLB|Surpresa no 11 SCP|Jogada travada cedo|Escapa ao 2.º amarelo|Pato Kaique|Pato Trubin|Golo após os 85’|Golo antes dos 15’|Golo do Prestianni|Golo do Zalazar|“Porrada”|Bola bate no árbitro|Falhanço escandaloso|Bola ao ferro|Pontapé na “garrafa”|Jogador sai aziado|Porrada nas bancadas|Insulto apanhado na TV|Elogiado faz merda|Criticado “brilha”|Golo anulado|Dar uma merda ao Saviola|Coelho sente-se roubado|Saviola grita “éhhhhh éhhhhhh”|Amarelo ao Paulo Fonseca".split("|");
+const X=[["Golo do Zalazar","Golo do Catamo"],["Golo do Prestianni","Golo do Palhinha"],["Penálti SLB","Penálti SCP"],["Lesão no SLB","Lesão no SCP"]];
 const $=i=>document.getElementById(i);
 function sortear(){for(;;){const a=[...O];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}const c=a.slice(0,25);if(!X.some(([p,q])=>c.includes(p)&&c.includes(q)))return c}}
 const novo=(nome="")=>({nome,casas:sortear(),marcas:Array(25).fill(0),slb:"",scp:""});
 let S,pref={cor:"#c8102e",simb:"🦅"};
-try{const g=JSON.parse(localStorage.getItem("patingo3"));if(g){S=g.S;pref=g.pref}}catch(e){}
+try{const g=JSON.parse(localStorage.getItem("patingo5"));if(g){S=g.S;pref=g.pref}}catch(e){}
 if(!S)S=novo();
 const L=[];for(let i=0;i<5;i++)L.push([0,1,2,3,4].map(j=>i*5+j),[0,1,2,3,4].map(j=>j*5+i));L.push([0,6,12,18,24],[4,8,12,16,20]);
-const bts=S.casas.map((_,i)=>{const b=document.createElement("button");b.onclick=()=>{S.marcas[i]=S.marcas[i]?0:1;desenhar()};$("grid").append(b);return b});
+const bts=S.casas.map((_,i)=>{const b=document.createElement("button");b.onclick=()=>{S.marcas[i]=S.marcas[i]?0:1;desenhar();b.classList.remove("toque");void b.offsetWidth;b.classList.add("toque");setTimeout(()=>b.classList.remove("toque"),350)};$("grid").append(b);return b});
 function escolhas(id,k,lista){for(const [v,t] of lista){const b=document.createElement("button");b.className="o";b.textContent=t;b.dataset.v=v;b.onclick=()=>{pref[k]=v;desenhar()};$(id).append(b)}}
 escolhas("cores","cor",[["#c8102e","🔴 Vermelho"],["#00734a","🟢 Verde"]]);
 escolhas("simbs","simb",[["🦅","🦅 Águia"],["🦁","🦁 Leão"]]);
@@ -75,7 +79,7 @@ const feitas=L.map((x,i)=>x.every(j=>S.marcas[j])?i:-1).filter(i=>i>=0);
 bts.forEach((b,i)=>b.classList.toggle("linha",feitas.some(k=>L[k].includes(i))));
 if(antes){if(n==25&&antes.n<25)bingo();else if(feitas.some(k=>!antes.feitas.includes(k)))saco()}antes={n,feitas};
 $("msg").textContent=n==25?"🎉 BINGO!":l?"🔥 LINHA!":"";
-try{localStorage.setItem("patingo3",JSON.stringify({S,pref}))}catch(e){}}
+try{localStorage.setItem("patingo5",JSON.stringify({S,pref}))}catch(e){}}
 for(const k of["nome","slb","scp"]){$(k).value=S[k];$(k).oninput=e=>{S[k]=e.target.value;desenhar()}}
 let armado;
 $("novo").onclick=e=>{if(!armado){armado=1;e.target.textContent="Toca outra vez para sortear";setTimeout(()=>{armado=0;e.target.textContent="Novo cartão"},4000);return}armado=0;e.target.textContent="Novo cartão";S=novo(S.nome);antes=null;$("fx").replaceChildren();$("slb").value=$("scp").value="";desenhar()};
