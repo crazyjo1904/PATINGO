@@ -74,7 +74,7 @@ section.cartao{background:linear-gradient(160deg,#14284b,#0a1428);border:3px sol
 #chk i.on{filter:drop-shadow(0 0 5px #f5c542);opacity:1;z-index:2;transform:translateX(-50%) scaleX(-1) scale(1.8);transform-origin:50% 100%}
 #barra #bola{font-size:.95rem;bottom:-1px;margin-left:11px;z-index:3;transition:left .8s cubic-bezier(.3,1.4,.6,1),rotate .8s}
 #barra #meta{left:103%;font-size:1.9rem}
-.grito{white-space:pre-line}
+.grito{white-space:pre-line;font-size:3rem!important;line-height:1.1}
 #chk i u{position:absolute;left:18%;right:18%;bottom:-3px;height:9px;background:var(--c);border:1px solid #fff;border-radius:3px 3px 5px 5px}
 #chk i.gr u{background:#ffc400;border-color:#14161c}
 #chk i{filter:none;opacity:.75}
@@ -86,7 +86,7 @@ section.cartao{background:linear-gradient(160deg,#14284b,#0a1428);border:3px sol
 .faisca{position:absolute;width:7px;height:7px;border-radius:50%;animation:faisca 1.3s ease-out both}
 @keyframes faisca{0%{opacity:0}5%{opacity:1}to{transform:translate(var(--x),calc(var(--y) + 40px)) scale(.3);opacity:0}}
 </style></head><body><main>
-<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.15</div></header>
+<header><h1>🦆 patINGO 🦆</h1><b>⚽ BENFICA vs SPORTING ⚽</b><div style="font-size:.6rem;opacity:.7;text-align:right">v.16</div></header>
 <div id="inicio">
 <section><input id="nome" maxlength="20" placeholder="O teu nome" aria-label="O teu nome"></section>
 <section><div class="row" id="cores"></div><div class="row" id="simbs" style="margin-top:8px"></div></section>
@@ -116,7 +116,7 @@ function escolhas(id,k,lista){for(const [v,t] of lista){const b=document.createE
 escolhas("cores","cor",[["#c8102e","🔴"],["#00734a","🟢"]]);
 escolhas("simbs","simb",[["🦅","🦅"],["🦁","🦁"]]);
 function fx(cls,txt,css,ms){const e=document.createElement("div");e.className=cls;e.textContent=txt;Object.assign(e.style,css);$("fx").append(e);setTimeout(()=>e.remove(),ms)}
-function saco(){fx("grito","SACOOO!",{},2700);for(let i=0;i<6;i++)fx("festa","🦆",{left:4+i*16+"%",animationDelay:i*.08+"s,0s"},2700)}
+function saco(){fx("grito","UM RISQUINHO!",{},2700);for(let i=0;i<6;i++)fx("festa","🦆",{left:4+i*16+"%",animationDelay:i*.08+"s,0s"},2700)}
 function bingo(){fx("grito","GOLO!\nPATINGO!",{},2700);const cor=["#c8102e","#00734a","#ffd54a","#fff","#2563eb"];
 for(let i=0;i<220;i++){const pato=i<90,css={left:Math.random()*96+"%",animationDuration:2+Math.random()*2.5+"s",animationDelay:Math.random()*3+"s"};
 Object.assign(css,pato?{fontSize:24+Math.random()*32+"px"}:{width:"9px",height:"14px",background:cor[i%5]});fx("cai",pato?"🦆":"",css,8000)}}
@@ -135,9 +135,9 @@ $("nc").textContent=n;$("nl").textContent=l;$("np").textContent=n+5*l+(n==25?20:
 const feitas=L.map((x,i)=>x.every(j=>S.marcas[j])?i:-1).filter(i=>i>=0);
 bts.forEach((b,i)=>b.classList.toggle("linha",feitas.some(k=>L[k].includes(i))));
 if(antes){if(n==25&&antes.n<25){$("barra").scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>{if(S.marcas.every(Boolean)){bingo();show()}},900)}else if(feitas.some(k=>!antes.feitas.includes(k)))saco()}antes={n,feitas};
-const perto=Math.max(0,...L.filter(x=>!x.every(i=>S.marcas[i])).map(x=>x.filter(i=>S.marcas[i]).length/5)),g=n==25,p=g?"103%":Math.min(10,l+perto)/11*100+"%",dono=Math.min(10,l);$("cheio").style.width=p;
-patos.forEach((d,k)=>{d.style.left=g?48+k*4.6+"%":k==dono?p:k/11*100+"%";d.style.animationDelay=k*.07+"s";d.className=(k?"":"gr ")+(g?"golo":k==dono?"on":k<dono?"feito":"")});
-$("bola").style.left=p;$("bola").style.rotate=(g?14:l+perto)*360+"deg";
+const perto=Math.max(0,...L.filter(x=>!x.every(i=>S.marcas[i])).map(x=>x.filter(i=>S.marcas[i]).length/5)),g=n==25,p=g?"103%":Math.min(10,l)/11*100+"%",dono=Math.min(10,l);$("cheio").style.width=p;
+patos.forEach((d,k)=>{d.style.left=g?48+k*4.6+"%":k/11*100+"%";d.style.animationDelay=k*.07+"s";d.className=(k?"":"gr ")+(g?"golo":k==dono?"on":k<dono?"feito":"")});
+$("bola").style.left=p;$("bola").style.rotate=(g?14:l)*360+"deg";
 $("msg").textContent=n==25?"⚽ GOLO! PATINGO!":l?"🔥 LINHA!":"";
 try{localStorage.setItem("patingo5",JSON.stringify({S,pref}))}catch(e){}}
 for(const k of["nome","slb","scp"]){$(k).value=S[k];$(k).oninput=e=>{S[k]=e.target.value;desenhar()}}
